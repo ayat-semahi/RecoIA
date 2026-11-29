@@ -1,0 +1,17 @@
+<div style="max-width:400px; margin:40px auto">
+  <h2>{{ modeInscription() ? 'Inscription' : 'Connexion' }}</h2>
+
+  @if (modeInscription()) {
+    <input placeholder="Nom" [(ngModel)]="nom" name="nom"><br>
+    <input placeholder="Centres d'intérêt (ex : roman, fantasy)" [(ngModel)]="interets" name="interets"><br>
+  }
+  <input placeholder="Email" [(ngModel)]="email" name="email"><br>
+  <input type="password" placeholder="Mot de passe" [(ngModel)]="password" name="password"><br>
+
+  <button (click)="valider()">{{ modeInscription() ? "S'inscrire" : 'Se connecter' }}</button>
+  <button (click)="modeInscription.set(!modeInscription())">
+    {{ modeInscription() ? 'J\'ai déjà un compte' : 'Créer un compte' }}
+  </button>
+
+  @if (message()) { <p>{{ message() }}</p> }
+</div>

@@ -1,0 +1,13 @@
+type Book {
+    id: ID!
+    titre: String
+    auteur: String
+    genre: String
+    description: String
+    imageUrl: String
+}
+
+type Query {
+    books(genre: String, q: String): [Book]
+    book(id: ID!): Book
+}

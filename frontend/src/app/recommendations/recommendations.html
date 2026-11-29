@@ -1,0 +1,16 @@
+<div style="padding:20px">
+  <h2>Recommandé pour vous</h2>
+  <div class="grille">
+    @for (r of liste(); track r.book.id) {
+      <div class="carte">
+        <a [routerLink]="['/books', r.book.id]">
+          <img [src]="r.book.imageUrl" [alt]="r.book.titre" width="150" height="220">
+          <h4>{{ r.book.titre }}</h4>
+        </a>
+        <small>{{ r.book.genre }} · score {{ r.score }}</small><br>
+        <button (click)="retour(r.book.id, true)">👍 Me convient</button>
+        <button (click)="retour(r.book.id, false)">👎 Non</button>
+      </div>
+    }
+  </div>
+</div>

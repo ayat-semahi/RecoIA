@@ -1,0 +1,19 @@
+@if (livre(); as b) {
+  <div class="detail">
+    <img [src]="b.imageUrl" [alt]="b.titre" width="200" height="300">
+    <div>
+      <h2>{{ b.titre }}</h2>
+      <p><b>{{ b.auteur }}</b> · {{ b.genre }}</p>
+      <p>{{ b.description }}</p>
+
+      <p>Votre note :
+        @for (n of [1,2,3,4,5]; track n) {
+          <button (click)="noter(n)">{{ n }} ★</button>
+        }
+      </p>
+      <button (click)="favori()">♥ Ajouter aux favoris</button>
+
+      @if (message()) { <p><i>{{ message() }}</i></p> }
+    </div>
+  </div>
+}

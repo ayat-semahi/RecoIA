@@ -1,0 +1,5 @@
+.grille { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px; }
+.carte { width: 170px; text-decoration: none; color: inherit; border: 1px solid #ddd;
+         border-radius: 8px; padding: 10px; text-align: center; }
+.carte:hover { box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+.carte img { object-fit: cover; border-radius: 4px; }

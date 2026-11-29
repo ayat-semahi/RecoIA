@@ -1,0 +1,15 @@
+<div style="padding:20px">
+  <h2>Catalogue</h2>
+  <input placeholder="Rechercher un titre ou un auteur" [(ngModel)]="recherche" (keyup.enter)="charger()">
+  <button (click)="charger()">Rechercher</button>
+
+  <div class="grille">
+    @for (b of livres(); track b.id) {
+      <a class="carte" [routerLink]="['/books', b.id]">
+        <img [src]="b.imageUrl" [alt]="b.titre" width="150" height="220">
+        <h4>{{ b.titre }}</h4>
+        <small>{{ b.auteur }} · {{ b.genre }}</small>
+      </a>
+    }
+  </div>
+</div>

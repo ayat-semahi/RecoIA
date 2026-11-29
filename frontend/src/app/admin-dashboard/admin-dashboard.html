@@ -1,0 +1,21 @@
+@if (stats(); as s) {
+  <div style="padding:20px">
+    <h2>Tableau de bord</h2>
+    <p>Total d'interactions : <b>{{ s.totalInteractions }}</b></p>
+    <p>Recommandations acceptées : <b>{{ s.feedbackYes }}</b> · rejetées : <b>{{ s.feedbackNo }}</b></p>
+
+    <h3>Livres les plus consultés</h3>
+    <ol>
+      @for (t of s.topViews; track t.bookId) {
+        <li>{{ titres()[t.bookId] }} ({{ t.count }} vues)</li>
+      }
+    </ol>
+
+    <h3>Livres les plus mis en favoris</h3>
+    <ol>
+      @for (t of s.topFavorites; track t.bookId) {
+        <li>{{ titres()[t.bookId] }} ({{ t.count }})</li>
+      }
+    </ol>
+  </div>
+}

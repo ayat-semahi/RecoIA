@@ -1,0 +1,2 @@
+.detail { display: flex; gap: 24px; padding: 20px; }
+.detail img { object-fit: cover; border-radius: 6px; }

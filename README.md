@@ -44,8 +44,9 @@ Le score d'un livre est la somme de trois composantes :
 ## Prérequis
 - Java 17, Node.js, Angular CLI
 - PostgreSQL (utilisateur `postgres`, bases `userdb`, `catalogdb`, `interactiondb` à créer)
-- Facultatif, pour la composante IA : [Ollama](https://ollama.com/download) puis `ollama pull nomic-embed-text`
-
+- Facultatif, pour la composante IA : une clé d'API Google Gemini (https://aistudio.google.com/apikey) dans la variable
+  d'environnement `IA_API_KEY`. Sans clé, la composante IA est ignorée.
+  
 ## Lancement (dans cet ordre)
 1. `discovery-server`, puis `catalog-service`, `user-service`, `interaction-service`, `reco-service`, `api-gateway` :
    `cd <service>` puis `mvnw spring-boot:run`

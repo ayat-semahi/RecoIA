@@ -37,13 +37,9 @@ les recommandations sont calculées à la demande.
 Le score d'un livre est la somme de trois composantes :
 1. **Filtrage par contenu** : poids par genre selon les notes, favoris et retours de l'étudiant, plus un bonus pour ses centres d'intérêt.
 2. **Filtrage collaboratif** : similarité cosinus entre le profil de l'étudiant et celui des autres étudiants (10 voisins les plus proches).
-3. **Modèle d'IA (embeddings)** : le modèle pré-entraîné `nomic-embed-text` (via Ollama, en local) transforme le texte de
-   chaque livre en vecteur. Le profil de l'étudiant est la somme pondérée des vecteurs des livres avec lesquels il a interagi,
-   et le livre est noté par similarité cosinus.
-
-Si Ollama n'est pas lancé, la composante IA est ignorée et les deux autres continuent de fonctionner.
-Le retour « me convient / non » est enregistré et pris en compte dès la recommandation suivante : un livre rejeté disparaît,
-un livre accepté renforce son genre.
+3. **Modèle d'IA (embeddings)** : le modèle d'embeddings de Google Gemini (`gemini-embedding-001`), appelé par API, transforme
+   le texte de chaque livre en vecteur. Le profil de l'étudiant est la somme pondérée des vecteurs des livres avec lesquels
+   il a interagi, et chaque livre est noté par similarité cosinus.
 
 ## Prérequis
 - Java 17, Node.js, Angular CLI

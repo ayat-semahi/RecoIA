@@ -54,7 +54,8 @@ public class AuthController {
                 .<ResponseEntity<?>>map(u -> ResponseEntity.ok(Map.of(
                         "token", jwtService.generateToken(u.getId(), u.getEmail(), u.getRole()),
                         "nom", u.getNom(),
-                        "role", u.getRole())))
+                        "role", u.getRole(),
+                        "interets", new java.util.ArrayList<>(u.getInterets()))))
                 .orElse(ResponseEntity.status(401).body(Map.of("message", "Email ou mot de passe incorrect")));
     }
 }

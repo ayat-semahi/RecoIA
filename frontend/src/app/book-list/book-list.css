@@ -1,5 +1,10 @@
-.grille { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px; }
-.carte { width: 170px; text-decoration: none; color: inherit; border: 1px solid #ddd;
-         border-radius: 8px; padding: 10px; text-align: center; }
-.carte:hover { box-shadow: 0 2px 8px rgba(0,0,0,.2); }
-.carte img { object-fit: cover; border-radius: 4px; }
+.barre { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 20px; }
+.champ { width: 280px; }
+.compteur { color: #64748b; margin-left: auto; }
+.grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 20px; }
+.carte { background: white; border-radius: 12px; overflow: hidden; text-decoration: none; color: inherit;
+         box-shadow: 0 1px 4px rgba(0,0,0,.1); transition: transform .15s, box-shadow .15s; }
+.carte:hover { transform: translateY(-4px); box-shadow: 0 6px 16px rgba(0,0,0,.15); }
+.carte img { width: 100%; height: 240px; object-fit: cover; background: #e2e8f0; display: block; }
+.infos { padding: 12px; }
+.infos h4 { margin: 0 0 6px; font-size: 1rem; }

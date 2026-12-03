@@ -1,0 +1,43 @@
+<h2>Gestion du catalogue</h2>
+
+<div class="carte-bloc formulaire">
+  <h3>{{ form.id ? 'Modifier le livre' : 'Ajouter un livre' }}</h3>
+  <input placeholder="Titre" [(ngModel)]="form.titre" name="titre">
+  <input placeholder="Auteur" [(ngModel)]="form.auteur" name="auteur">
+  <input placeholder="Genre" [(ngModel)]="form.genre" name="genre">
+  <textarea placeholder="Description" [(ngModel)]="form.description" name="description"></textarea>
+  <input placeholder="URL de l'image" [(ngModel)]="form.imageUrl" name="imageUrl">
+  @if (form.imageUrl) { <img class="apercu" [src]="form.imageUrl" alt="aperçu"> }
+  <div class="boutons">
+    <button (click)="enregistrer()">Enregistrer</button>
+    @if (form.id) { <button class="secondaire" (click)="annuler()">Annuler</button> }
+  </div>
+</div>
+
+<div class="carte-bloc">
+  <h3>Importer un catalogue (CSV)</h3>
+  <p class="aide">Colonnes : titre, auteur, genre, description, imageUrl</p>
+  <input type="file" accept=".csv" (change)="importer($event)">
+</div>
+
+@if (message()) { <p class="confirmation">✓ {{ message() }}</p> }
+
+<table class="liste">
+  <thead>
+    <tr><th></th><th>Titre</th><th>Auteur</th><th>Genre</th><th></th></tr>
+  </thead>
+  <tbody>
+    @for (b of livres(); track b.id) {
+      <tr>
+        <td><img [src]="b.imageUrl" [alt]="b.titre" width="40"></td>
+        <td>{{ b.titre }}</td>
+        <td>{{ b.auteur }}</td>
+        <td>{{ b.genre }}</td>
+        <td class="boutons">
+          <button class="secondaire" (click)="modifier(b)">Modifier</button>
+          <button (click)="supprimer(b)">Supprimer</button>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>

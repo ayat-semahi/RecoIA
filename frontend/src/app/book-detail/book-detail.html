@@ -1,19 +1,23 @@
+<a routerLink="/books" class="retour">← Retour au catalogue</a>
+
 @if (livre(); as b) {
-  <div class="detail">
-    <img [src]="b.imageUrl" [alt]="b.titre" width="200" height="300">
-    <div>
+  <div class="carte-bloc detail">
+    <img [src]="b.imageUrl" [alt]="b.titre">
+    <div class="texte">
       <h2>{{ b.titre }}</h2>
-      <p><b>{{ b.auteur }}</b> · {{ b.genre }}</p>
+      <p><b>{{ b.auteur }}</b> <span class="badge">{{ b.genre }}</span></p>
       <p>{{ b.description }}</p>
 
-      <p>Votre note :
+      <h4>Votre note</h4>
+      <div class="notes">
         @for (n of [1,2,3,4,5]; track n) {
-          <button (click)="noter(n)">{{ n }} ★</button>
+          <button class="secondaire" (click)="noter(n)">{{ n }} ★</button>
         }
-      </p>
-      <button (click)="favori()">♥ Ajouter aux favoris</button>
+      </div>
 
-      @if (message()) { <p><i>{{ message() }}</i></p> }
+      <button class="fav" (click)="favori()">♥ Ajouter aux favoris</button>
+
+      @if (message()) { <p class="confirmation">✓ {{ message() }}</p> }
     </div>
   </div>
 }

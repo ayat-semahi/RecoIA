@@ -1,0 +1,9 @@
+.formulaire { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.carte-bloc { margin-bottom: 16px; }
+textarea { min-height: 80px; }
+.apercu { width: 80px; border-radius: 6px; }
+.boutons { display: flex; gap: 8px; }
+.aide { color: #64748b; margin: 0 0 8px; }
+.liste { width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; }
+.liste th, .liste td { padding: 8px 12px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+.liste img { border-radius: 4px; }

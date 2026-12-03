@@ -1,0 +1,19 @@
+<h2>Mes favoris</h2>
+
+<div class="grille">
+  @for (f of favoris(); track f.livre.id) {
+    <div class="carte">
+      <a [routerLink]="['/books', f.livre.id]">
+        <img [src]="f.livre.imageUrl" [alt]="f.livre.titre">
+        <h4>{{ f.livre.titre }}</h4>
+      </a>
+      <small>{{ f.livre.auteur }}</small><br>
+      <span class="badge">{{ f.livre.genre }}</span>
+      <div class="actions">
+        <button class="secondaire" (click)="retirer(f)">Retirer</button>
+      </div>
+    </div>
+  } @empty {
+    <p>Vous n'avez pas encore de favoris. Ouvrez un livre et cliquez sur « Ajouter aux favoris ».</p>
+  }
+</div>

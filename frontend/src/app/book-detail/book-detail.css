@@ -1,2 +1,8 @@
-.detail { display: flex; gap: 24px; padding: 20px; }
-.detail img { object-fit: cover; border-radius: 6px; }
+.retour { display: inline-block; margin-bottom: 16px; color: #2563eb; text-decoration: none; }
+.detail { display: flex; gap: 28px; flex-wrap: wrap; }
+.detail img { width: 240px; height: 360px; object-fit: cover; border-radius: 8px; background: #e2e8f0; }
+.texte { flex: 1; min-width: 260px; }
+.notes { display: flex; gap: 8px; margin-bottom: 16px; }
+.fav { background: #db2777; }
+.fav:hover { background: #be185d; }
+.confirmation { color: #15803d; background: #dcfce7; padding: 8px 12px; border-radius: 6px; }

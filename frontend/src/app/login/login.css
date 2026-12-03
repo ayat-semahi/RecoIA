@@ -1,0 +1,3 @@
+.centre { display: flex; justify-content: center; padding-top: 40px; }
+.formulaire { width: 360px; display: flex; flex-direction: column; gap: 12px; }
+.message { color: #b45309; background: #fef3c7; padding: 8px 12px; border-radius: 6px; margin: 0; }

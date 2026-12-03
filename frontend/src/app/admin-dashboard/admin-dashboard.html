@@ -1,21 +1,41 @@
 @if (stats(); as s) {
-  <div style="padding:20px">
-    <h2>Tableau de bord</h2>
-    <p>Total d'interactions : <b>{{ s.totalInteractions }}</b></p>
-    <p>Recommandations acceptées : <b>{{ s.feedbackYes }}</b> · rejetées : <b>{{ s.feedbackNo }}</b></p>
+  <h2>Tableau de bord</h2>
 
-    <h3>Livres les plus consultés</h3>
-    <ol>
-      @for (t of s.topViews; track t.bookId) {
-        <li>{{ titres()[t.bookId] }} ({{ t.count }} vues)</li>
-      }
-    </ol>
+  <div class="actions">
+    <button type="button" (click)="reinitialiser()">Réinitialiser (tout vider)</button>
+    <button type="button" (click)="regenerer()">Régénérer des données de test</button>
+  </div>
 
-    <h3>Livres les plus mis en favoris</h3>
-    <ol>
-      @for (t of s.topFavorites; track t.bookId) {
-        <li>{{ titres()[t.bookId] }} ({{ t.count }})</li>
-      }
-    </ol>
+  <div class="chiffres">
+    <div class="carte-bloc chiffre"><span>{{ s.totalInteractions }}</span>Interactions</div>
+    <div class="carte-bloc chiffre vert"><span>{{ s.feedbackYes }}</span>Recommandations acceptées</div>
+    <div class="carte-bloc chiffre rouge"><span>{{ s.feedbackNo }}</span>Recommandations rejetées</div>
+  </div>
+
+  <div class="listes">
+    <div class="carte-bloc">
+      <h3>Livres les plus consultés</h3>
+      <ol>
+        @for (t of s.topViews; track t.bookId) {
+          <li>{{ titres()[t.bookId] }} <span class="badge">{{ t.count }} vues</span></li>
+        }
+      </ol>
+    </div>
+    <div class="carte-bloc">
+      <h3>Livres les plus mis en favoris</h3>
+      <ol>
+        @for (t of s.topFavorites; track t.bookId) {
+          <li>{{ titres()[t.bookId] }} <span class="badge">{{ t.count }} ♥</span></li>
+        }
+      </ol>
+    </div>
+    <div class="carte-bloc">
+      <h3>Livres les plus recommandés</h3>
+      <ol>
+        @for (t of s.topRecommended; track t.bookId) {
+          <li>{{ titres()[t.bookId] }} <span class="badge">{{ t.count }} fois</span></li>
+        }
+      </ol>
+    </div>
   </div>
 }

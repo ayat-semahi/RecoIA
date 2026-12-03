@@ -18,9 +18,12 @@ public class InteractionSeeder implements CommandLineRunner {
     @Override
     public void run(String... args) {
         if (repo.count() > 20) return;
+        seed();
+    }
 
+    public void seed() {
         Random r = new Random();
-        String[] types = {"VIEW", "VIEW", "RATING", "RATING", "FAVORITE", "FEEDBACK_YES", "FEEDBACK_NO"};
+        String[] types = {"VIEW", "VIEW", "RATING", "RATING", "FAVORITE", "FEEDBACK_YES", "FEEDBACK_NO", "RECOMMENDED"};
 
         for (long userId = 3; userId <= 32; userId++) {
             int nb = 8 + r.nextInt(8);   // 8 à 15 interactions par étudiant

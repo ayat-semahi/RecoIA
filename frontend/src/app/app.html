@@ -1,8 +1,28 @@
-<nav style="padding:10px; background:#eee">
-  <a routerLink="/books">Livres</a> |
-  <a routerLink="/recommendations">Recommandations</a> |
-  <a routerLink="/login">Connexion</a> |
-  <a routerLink="/admin">Admin</a>
-</nav>
+<header class="navbar">
+  <a class="logo" routerLink="/books">📚 RecoIA</a>
 
-<router-outlet></router-outlet>
+  <nav>
+    @if (auth.isLoggedIn()) {
+      <a routerLink="/books" routerLinkActive="actif">Livres</a>
+      <a routerLink="/recommendations" routerLinkActive="actif">Pour vous</a>
+      <a routerLink="/favorites" routerLinkActive="actif">Mes favoris</a>
+      @if (auth.role === 'ADMIN') {
+        <a routerLink="/admin" routerLinkActive="actif">Admin</a>
+        <a routerLink="/admin/catalog" routerLinkActive="actif">Catalogue</a>
+      }
+    }
+  </nav>
+
+  <div class="droite">
+    @if (auth.isLoggedIn()) {
+      <span class="utilisateur">👤 {{ auth.nom }}</span>
+      <button class="btn btn-sortie" (click)="logout()">Déconnexion</button>
+    } @else {
+      <a class="btn" routerLink="/login">Connexion</a>
+    }
+  </div>
+</header>
+
+<main class="contenu">
+  <router-outlet></router-outlet>
+</main>

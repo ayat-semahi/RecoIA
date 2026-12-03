@@ -20,7 +20,7 @@ export class Recommendations implements OnInit {
   ngOnInit() { this.charger(); }
 
   charger() {
-    this.reco.get(this.auth.userId).subscribe(l => this.liste.set(l));
+    this.reco.get(this.auth.userId, this.auth.interets).subscribe(l => this.liste.set(l));
   }
 
   retour(bookId: number, convient: boolean) {

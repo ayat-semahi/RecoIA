@@ -1,15 +1,27 @@
-<div style="padding:20px">
-  <h2>Catalogue</h2>
-  <input placeholder="Rechercher un titre ou un auteur" [(ngModel)]="recherche" (keyup.enter)="charger()">
-  <button (click)="charger()">Rechercher</button>
+<h2>Catalogue</h2>
 
-  <div class="grille">
-    @for (b of livres(); track b.id) {
-      <a class="carte" [routerLink]="['/books', b.id]">
-        <img [src]="b.imageUrl" [alt]="b.titre" width="150" height="220">
+<div class="barre">
+  <input class="champ" placeholder="Rechercher un titre ou un auteur"
+         [(ngModel)]="recherche" (keyup.enter)="charger()">
+  <button (click)="charger()">Rechercher</button>
+  <select [ngModel]="genreChoisi()" (ngModelChange)="genreChoisi.set($event)">
+    <option value="">Tous les genres</option>
+    @for (g of genres(); track g) { <option [value]="g">{{ g }}</option> }
+  </select>
+  <span class="compteur">{{ affiches().length }} livre(s)</span>
+</div>
+
+<div class="grille">
+  @for (b of affiches(); track b.id) {
+    <a class="carte" [routerLink]="['/books', b.id]">
+      <img [src]="b.imageUrl" [alt]="b.titre">
+      <div class="infos">
         <h4>{{ b.titre }}</h4>
-        <small>{{ b.auteur }} · {{ b.genre }}</small>
-      </a>
-    }
-  </div>
+        <small>{{ b.auteur }}</small><br>
+        <span class="badge">{{ b.genre }}</span>
+      </div>
+    </a>
+  } @empty {
+    <p>Aucun livre trouvé.</p>
+  }
 </div>

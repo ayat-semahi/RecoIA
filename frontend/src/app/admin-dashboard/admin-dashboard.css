@@ -1,0 +1,8 @@
+.chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+.chiffre { text-align: center; color: #64748b; }
+.chiffre span { display: block; font-size: 2.4rem; font-weight: bold; color: #1e3a5f; }
+.chiffre.vert span { color: #15803d; }
+.chiffre.rouge span { color: #b91c1c; }
+.listes { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.listes li { margin-bottom: 8px; }
+.actions { display: flex; gap: 8px; margin-bottom: 16px; }

@@ -23,4 +23,14 @@ export class AdminDashboard implements OnInit {
     });
     this.interactions.stats().subscribe(s => this.stats.set(s));
   }
+
+  reinitialiser() {
+    if (!confirm('Supprimer toutes les interactions ? Le dashboard repartira à zéro.')) return;
+    this.interactions.reset().subscribe(s => this.stats.set(s));
+  }
+
+  regenerer() {
+    if (!confirm('Remplacer les interactions actuelles par de nouvelles données de test ?')) return;
+    this.interactions.reseed().subscribe(s => this.stats.set(s));
+  }
 }
